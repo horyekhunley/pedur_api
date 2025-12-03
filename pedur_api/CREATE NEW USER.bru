@@ -1,0 +1,15 @@
+meta {
+  name: CREATE NEW USER
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASEURL}}/register
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
