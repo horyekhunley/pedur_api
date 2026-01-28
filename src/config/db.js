@@ -1,20 +1,20 @@
-import { PrismaClient } from './generated/prisma'
+import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient({
   log: process.env.NODE_ENV === 'development' ? ['query', 'info', 'warn', 'error'] : ['warn', 'error'],
 });
 
-const connectDB = async () => { 
+const connectDB = async () => {
   try {
     await prisma.$connect();
     console.log('Database connected via Prisma');
-  } catch (error) { 
+  } catch (error) {
     console.error('Database connection error:', error.message);
     process.exit(1);
   }
 };
 
-const disconnectDB = async () => { 
+const disconnectDB = async () => {
   await prisma.$disconnect();
 }
 
