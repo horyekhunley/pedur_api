@@ -1,6 +1,7 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from './generated/prisma'
+
 const prisma = new PrismaClient({
-  log: process.env.NODE === 'development' ? ['query', 'info', 'warn', 'error'] : ['warn', 'error'],
+  log: process.env.NODE_ENV === 'development' ? ['query', 'info', 'warn', 'error'] : ['warn', 'error'],
 });
 
 const connectDB = async () => { 
